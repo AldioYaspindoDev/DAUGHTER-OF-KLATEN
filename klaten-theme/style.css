@@ -1,0 +1,119 @@
+/*
+Theme Name: Daughter of Klaten
+Theme URI: https://www.daughterofklaten.com
+Description: Custom Klaten theme with a Tailwind CSS interface.
+Author: Daughter of Klaten
+Version: 2.0.0
+Text Domain: klaten-theme
+*/
+
+@font-face {
+	font-family: 'Myriad Pro';
+	src: url('fonts/myriadpro-regular_1-webfont.woff') format('woff'),
+		url('fonts/myriadpro-regular_1-webfont.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Trade Gothic LT Std';
+	src: url('fonts/tradegothicltstd-webfont.woff') format('woff'),
+		url('fonts/tradegothicltstd-webfont.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Trade Gothic LT Std';
+	src: url('fonts/tradegothicltstd-bdcn20-webfont.woff') format('woff'),
+		url('fonts/tradegothicltstd-bdcn20-webfont.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 700;
+	font-stretch: condensed;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Segoe Print';
+	src: url('fonts/segoepr.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Segoe Print';
+	src: url('fonts/segoeprb.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+:where(body, body *) {
+	font-family: 'Myriad Pro', Arial, sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: 'Trade Gothic LT Std', Arial, sans-serif !important;
+}
+
+input,
+button,
+select,
+textarea {
+	font: inherit;
+}
+
+blockquote,
+q,
+.italic {
+	font-family: 'Segoe Print', cursive !important;
+}
+
+/* Accessibility: keep interface and reading text large and consistent. */
+body * {
+	font-size: 1.25rem !important;
+	line-height: 1.6;
+}
+
+footer,
+footer * {
+	font-size: 0.875rem !important;
+	line-height: 1.5;
+}
+
+body h1,
+body h1 * {
+	font-size: 3.75rem !important;
+	line-height: 1.1;
+}
+
+body h1.home-hero-title {
+	font-size: 2.25rem !important;
+	line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+	body h1.home-hero-title {
+		font-size: 3.75rem !important;
+	}
+}
+
+@media (min-width: 1024px) {
+	body h1.home-hero-title {
+		font-size: 6rem !important;
+		line-height: 1.1;
+	}
+}
+
+body main {
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+}
