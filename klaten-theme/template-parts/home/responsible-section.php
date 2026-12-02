@@ -24,7 +24,7 @@
       </div>
       
       <!-- Tombol/Link -->
-      <a href="/our-story" class="pb-0.5 border-b border-stone-500 inline-flex justify-start items-start hover:border-neutral-700 transition-all no-underline group mt-2">
+      <a href="<?php echo esc_url(home_url('/our-story/')); ?>" class="pb-0.5 border-b border-stone-500 inline-flex justify-start items-start hover:border-neutral-700 transition-all no-underline group mt-2">
         <span class="text-neutral-700 text-base font-semibold font-['Figtree'] leading-7 group-hover:text-black">
           Our story
         </span>
