@@ -1,0 +1,212 @@
+/*
+Theme Name: Daughter of Klaten
+Theme URI: https://www.daughterofklaten.com
+Description: Custom Klaten theme with a Tailwind CSS interface.
+Author: Daughter of Klaten
+Version: 2.0.0
+Text Domain: klaten-theme
+*/
+
+@font-face {
+	font-family: 'Myriad Pro';
+	src: url('fonts/myriadpro-regular_1-webfont.woff') format('woff'),
+		url('fonts/myriadpro-regular_1-webfont.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Trade Gothic LT Std';
+	src: url('fonts/tradegothicltstd-webfont.woff') format('woff'),
+		url('fonts/tradegothicltstd-webfont.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Trade Gothic LT Std';
+	src: url('fonts/tradegothicltstd-bdcn20-webfont.woff') format('woff'),
+		url('fonts/tradegothicltstd-bdcn20-webfont.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 700;
+	font-stretch: condensed;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Segoe Print';
+	src: url('fonts/segoepr.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Segoe Print';
+	src: url('fonts/segoeprb.ttf') format('truetype');
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+:where(body, body *) {
+	font-family: 'Myriad Pro', Arial, sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: 'Trade Gothic LT Std', Arial, sans-serif !important;
+}
+
+input,
+button,
+select,
+textarea {
+	font: inherit;
+}
+
+blockquote,
+q,
+.italic {
+	font-family: 'Segoe Print', cursive !important;
+}
+
+/* Accessibility: keep interface and reading text large and consistent. */
+body * {
+	font-size: 1.25rem !important;
+	line-height: 1.6;
+}
+
+header * {
+	font-size: 1.125rem !important;
+	line-height: 1.4;
+}
+
+.story-hero__eyebrow {
+	font-size: 0.625rem !important;
+	line-height: 1.5 !important;
+}
+
+.story-hero__title {
+	font-size: 3.75rem !important;
+	line-height: 1.1 !important;
+}
+
+.story-hero__description {
+	font-size: 1.25rem !important;
+	line-height: 1.6 !important;
+}
+
+.story-hero__caption {
+	font-size: 0.5rem !important;
+	line-height: 1.4 !important;
+}
+
+.responsible-story__title {
+	font-size: clamp(1.375rem, 3.2vw, 1.5rem) !important;
+	line-height: 1.05 !important;
+}
+
+.responsible-story__lead,
+.responsible-story__copy {
+	font-size: 0.625rem !important;
+	line-height: 1.4 !important;
+}
+
+.responsible-story__lead {
+	font-style: italic;
+}
+
+.woven-section__title {
+	font-size: 3.75rem !important;
+	line-height: 1.1 !important;
+}
+
+.woven-section__intro {
+	font-size: 1.25rem !important;
+	line-height: 1.6 !important;
+}
+
+.woven-section__badge,
+.woven-section__eyebrow {
+	font-size: 0.625rem !important;
+	line-height: 1.4 !important;
+}
+
+.woven-section__partner-title {
+	font-size: 1.5rem !important;
+	line-height: 1.3 !important;
+}
+
+.woven-section__description {
+	font-size: 1.25rem !important;
+	line-height: 1.6 !important;
+}
+
+.from-story__title {
+	font-size: 3.75rem !important;
+	line-height: 1.1 !important;
+}
+
+.from-story__copy,
+.from-story__copy * {
+	font-size: 1.25rem !important;
+	line-height: 1.6 !important;
+}
+
+.every-section__title {
+	font-size: 3.75rem !important;
+	line-height: 1.1 !important;
+}
+
+.every-section__description {
+	font-size: 1.25rem !important;
+	line-height: 1.6 !important;
+}
+
+.every-section__button,
+.every-section__button * {
+	font-size: 1.25rem !important;
+	line-height: 1.4 !important;
+}
+
+footer,
+footer * {
+	font-size: 0.875rem !important;
+	line-height: 1.5;
+}
+
+body h1,
+body h1 * {
+	font-size: 3.75rem !important;
+	line-height: 1.1;
+}
+
+body h1.home-hero-title {
+	font-size: 2.25rem !important;
+	line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+	body h1.home-hero-title {
+		font-size: 3.75rem !important;
+	}
+}
+
+@media (min-width: 1024px) {
+	body h1.home-hero-title {
+		font-size: 6rem !important;
+		line-height: 1.1;
+	}
+}
+
+body main {
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+}
