@@ -206,6 +206,366 @@ body h1.home-hero-title {
 	}
 }
 
+.doing-good-hero {
+	background: #f4f5ee;
+	padding: clamp(2rem, 6vw, 5rem) 1.5rem;
+}
+
+.doing-good-hero__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(2rem, 5vw, 4rem);
+	width: 100%;
+	max-width: 1380px;
+	margin: 0 auto;
+}
+
+.doing-good-hero__copy {
+	min-width: 0;
+}
+
+.doing-good-hero .doing-good-hero__title {
+	margin: 0 0 0.45rem;
+	color: #2e4a36;
+	font-size: clamp(2.5rem, 5vw, 3.75rem) !important;
+	font-weight: 700;
+	line-height: 1.1 !important;
+}
+
+.doing-good-hero .doing-good-hero__quote {
+	margin: 0 0 0.6rem;
+	border-left: 2px solid #a77853;
+	padding: 0.15rem 0 0.15rem 0.75rem;
+	color: #5b3f2c;
+	font-style: italic;
+}
+
+.doing-good-hero .doing-good-hero__quote p {
+	margin: 0;
+	font-size: clamp(1rem, 1.3vw, 1.25rem) !important;
+	line-height: 1.6 !important;
+}
+
+.doing-good-hero .doing-good-hero__description {
+	margin: 0;
+	color: #34332f;
+	font-size: clamp(1rem, 1.3vw, 1.25rem) !important;
+	line-height: 1.6 !important;
+}
+
+.doing-good-hero .doing-good-hero__description strong {
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+
+.doing-good-hero__media {
+	min-width: 0;
+}
+
+.doing-good-hero .doing-good-hero__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	border-radius: 0.75rem;
+	object-fit: cover;
+	object-position: center 45%;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 14%);
+}
+
+@media (max-width: 639px) {
+	.doing-good-hero__inner {
+		grid-template-columns: 1fr;
+	}
+
+	.doing-good-hero__media {
+		width: min(100%, 22rem);
+		margin: 0 auto;
+	}
+}
+
+.liftingwomen-section {
+	background: #e9ebdd;
+	padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+}
+
+.liftingwomen-section__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+	width: 100%;
+	max-width: 1380px;
+	margin: 0 auto;
+}
+
+.liftingwomen-section__media {
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 0.75rem;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 14%);
+}
+
+.liftingwomen-section .liftingwomen-section__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1.55;
+	object-fit: cover;
+	object-position: center;
+}
+
+.liftingwomen-section__content {
+	min-width: 0;
+}
+
+.liftingwomen-section .liftingwomen-section__title {
+	margin: 0 0 0.45rem;
+	color: #2e4a36;
+	font-size: clamp(1.75rem, 3vw, 3rem) !important;
+	font-weight: 700;
+	line-height: 1.15 !important;
+}
+
+.liftingwomen-section .liftingwomen-section__description {
+	margin: 0;
+	color: #34332f;
+	font-size: clamp(1rem, 1.3vw, 1.25rem) !important;
+	line-height: 1.6 !important;
+}
+
+@media (max-width: 639px) {
+	.liftingwomen-section__inner {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+}
+
+.social-entrepreneurship {
+	background: #f4f5ee;
+	padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+}
+
+.social-entrepreneurship__inner {
+	width: 100%;
+	max-width: 1380px;
+	margin: 0 auto;
+}
+
+.social-entrepreneurship .social-entrepreneurship__title {
+	margin: 0 0 0.45rem;
+	color: #2e4a36;
+	font-size: clamp(2rem, 4vw, 3.75rem) !important;
+	font-weight: 700;
+	line-height: 1.1 !important;
+}
+
+.social-entrepreneurship .social-entrepreneurship__intro {
+	max-width: 56rem;
+	margin: 0;
+	color: #5b3f2c;
+	font-size: clamp(1rem, 1.3vw, 1.25rem) !important;
+	line-height: 1.6 !important;
+}
+
+.social-entrepreneurship__cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1rem, 2vw, 2rem);
+	margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.social-entrepreneurship__card {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid #d1d5c7;
+	border-radius: 0.75rem;
+	background: #fff;
+	box-shadow: 0 1px 3px rgb(34 49 37 / 10%);
+}
+
+.social-entrepreneurship .social-entrepreneurship__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: center;
+}
+
+.social-entrepreneurship__card:first-child .social-entrepreneurship__image {
+	object-position: center 25%;
+}
+
+.social-entrepreneurship__card-content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 1.25rem;
+}
+
+.social-entrepreneurship .social-entrepreneurship__card-title {
+	margin: 0 0 0.25rem;
+	color: #2e4a36;
+	font-size: clamp(1.125rem, 1.5vw, 1.5rem) !important;
+	font-weight: 700;
+	line-height: 1.2 !important;
+}
+
+.social-entrepreneurship .social-entrepreneurship__card-description {
+	flex: 1;
+	margin: 0 0 0.4rem;
+	color: #34332f;
+	font-size: clamp(0.875rem, 1vw, 1rem) !important;
+	line-height: 1.5 !important;
+}
+
+.social-entrepreneurship__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.35rem;
+	border-top: 1px solid #e1e5dc;
+	padding-top: 0.35rem;
+	color: #5b3f2c;
+}
+
+.social-entrepreneurship .social-entrepreneurship__meta span {
+	font-size: clamp(0.75rem, 0.9vw, 0.875rem) !important;
+	line-height: 1.2 !important;
+}
+
+@media (max-width: 639px) {
+	.social-entrepreneurship__cards {
+		grid-template-columns: 1fr;
+	}
+
+	.social-entrepreneurship .social-entrepreneurship__image {
+		aspect-ratio: 1.6;
+	}
+}
+
+.innovative-design {
+	background: #e9ebdd;
+	padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+}
+
+.innovative-design__inner {
+	width: 100%;
+	max-width: 1380px;
+	margin: 0 auto;
+}
+
+.innovative-design__header {
+	margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.innovative-design .innovative-design__title {
+	margin: 0 0 0.4rem;
+	color: #2e4a36;
+	font-size: clamp(2rem, 4vw, 3.75rem) !important;
+	font-weight: 700;
+	line-height: 1.1 !important;
+}
+
+.innovative-design .innovative-design__description {
+	max-width: 56rem;
+	margin: 0;
+	color: #5b3f2c;
+	font-size: clamp(1rem, 1.3vw, 1.25rem) !important;
+	line-height: 1.6 !important;
+}
+
+.innovative-design__gallery {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1rem, 2vw, 2rem);
+}
+
+.innovative-design__card {
+	display: flex;
+	aspect-ratio: 1.25;
+	min-width: 0;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0.75rem;
+	background: #f9faf5;
+	padding: 0.55rem;
+}
+
+.innovative-design__image-slot {
+	width: 100%;
+	height: 100%;
+	border-radius: 0.4rem;
+	background: #fff;
+}
+
+@media (max-width: 639px) {
+	.innovative-design__gallery {
+		grid-template-columns: 1fr;
+	}
+
+	.innovative-design__card {
+		aspect-ratio: 1.6;
+	}
+}
+
+.your-work-section {
+	background: #f4f5ee;
+	padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+}
+
+.your-work-section__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+	width: 100%;
+	max-width: 1380px;
+	margin: 0 auto;
+}
+
+.your-work-section__media {
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 0.75rem;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 14%);
+}
+
+.your-work-section .your-work-section__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1.6;
+	object-fit: cover;
+	object-position: center;
+}
+
+.your-work-section__content {
+	min-width: 0;
+}
+
+.your-work-section .your-work-section__title {
+	margin: 0 0 0.45rem;
+	color: #2e4a36;
+	font-size: clamp(1.75rem, 3vw, 3rem) !important;
+	font-weight: 700;
+	line-height: 1.15 !important;
+}
+
+.your-work-section .your-work-section__description {
+	margin: 0;
+	color: #34332f;
+	font-size: clamp(1rem, 1.3vw, 1.25rem) !important;
+	line-height: 1.6 !important;
+}
+
+@media (max-width: 639px) {
+	.your-work-section__inner {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+}
+
 body main {
 	margin-bottom: 0 !important;
 	padding-bottom: 0 !important;
