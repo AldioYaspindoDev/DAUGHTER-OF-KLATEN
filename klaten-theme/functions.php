@@ -42,12 +42,14 @@
     function klaten_register_our_story_route() {
     	add_rewrite_rule('^our-story/?$', 'index.php?klaten_our_story=1', 'top');
         add_rewrite_rule('^template/doing-good/?$', 'index.php?klaten_doing_good=1', 'top');
+        add_rewrite_rule('^artisan/?$', 'index.php?klaten_artisan=1', 'top');
     }
     add_action('init', 'klaten_register_our_story_route');
 
     function klaten_add_our_story_query_var($query_vars) {
     	$query_vars[] = 'klaten_our_story';
         $query_vars[] = 'klaten_doing_good';
+        $query_vars[] = 'klaten_artisan';
     	return $query_vars;
     }
     add_filter('query_vars', 'klaten_add_our_story_query_var');
@@ -59,6 +61,11 @@
     	}
 
         if ($query->get('klaten_doing_good')) {
+            $query->is_404 = false;
+            return true;
+        }
+
+        if ($query->get('klaten_artisan')) {
             $query->is_404 = false;
             return true;
         }
@@ -78,12 +85,17 @@
             return get_theme_file_path('/page-doing-good.php');
         }
 
+        if (get_query_var('klaten_artisan')) {
+            status_header(200);
+            return get_theme_file_path('/page-artisan.php');
+        }
+
     	return $template;
     }
     add_filter('template_include', 'klaten_load_our_story_template');
 
     function klaten_flush_rewrite_rules_once() {
-        $rewrite_version = '2';
+        $rewrite_version = '3';
 
     	if (get_option('klaten_rewrite_rules_version') !== $rewrite_version) {
     		flush_rewrite_rules(false);
