@@ -8,6 +8,122 @@
     		)
     	);
     }
+
+function klaten_gallery_albums() {
+	return array(
+		'meeting-lurik-and-ikat' => array(
+			'title' => 'Meeting Lurik and Ikat',
+			'category' => 'Handloom',
+			'card_description' => 'Handwoven traditional textiles & signature bags crafted with natural cotton.',
+			'description' => 'Handwoven traditional textiles & signature bags crafted with natural cotton, sustainable teak handles, and heritage Indonesian weaving.',
+			'image' => 'https://images.unsplash.com/photo-1605333396654-4c63b2d5b140?q=80&w=600&auto=format&fit=crop',
+			'photos' => array(
+				'lurik-fabric-detail' => array('title' => 'Lurik Fabric Detail', 'file' => 'kainlurik1.webp'),
+				'ikat-thread-detail' => array('title' => 'Ikat Thread Detail', 'file' => 'ikatbenang.webp'),
+			),
+		),
+		'recycled-awul-perca' => array(
+			'title' => 'Recycled Awul & Perca',
+			'category' => 'Recycled Materials',
+			'card_description' => 'Upcycled household packaging crafts and artisan-made accessories turning textile offcuts into meaningful everyday objects.',
+			'description' => 'Upcycled household packaging crafts and artisan-made accessories turning textile offcuts into meaningful everyday objects.',
+			'image' => 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?q=80&w=600&auto=format&fit=crop',
+			'photos' => array(
+				'awul-recycled-craft' => array('title' => 'Awul Recycled Craft', 'file' => 'awul.webp'),
+				'perca-textile-detail' => array('title' => 'Perca Textile Detail', 'file' => 'kainperca.webp'),
+			),
+		),
+		'artisan-wood-coconut' => array(
+			'title' => 'Artisan Wood & Coconut',
+			'category' => 'Natural Materials',
+			'card_description' => 'Sturdy structured handbags and homewares made from natural coconut fibre and reclaimed teak wood.',
+			'description' => 'Sturdy structured handbags and homewares made from natural coconut fibre and reclaimed teak wood.',
+			'image' => 'https://images.unsplash.com/photo-1558244661-d248897f7bc4?q=80&w=600&auto=format&fit=crop',
+			'photos' => array(
+				'coconut-fibre-detail' => array('title' => 'Coconut Fibre Detail', 'file' => 'coconutfibre.webp'),
+			),
+		),
+	);
+}
+
+function klaten_shop_products() {
+	return array(
+		'nindya-yoga-bag-mat' => array(
+			'title' => 'Nindya Yoga Bag & Mat',
+			'category' => 'Meeting Lurik and Ikat',
+			'image' => 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?q=80&w=800&auto=format&fit=crop',
+			'images' => array(
+				'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?q=80&w=800&auto=format&fit=crop',
+				'https://images.unsplash.com/photo-1558244661-d248897f7bc4?q=80&w=800&auto=format&fit=crop',
+				'https://images.unsplash.com/photo-1605333396654-4c63b2d5b140?q=80&w=800&auto=format&fit=crop',
+				'https://images.unsplash.com/photo-1590736969955-71cc94901144?q=80&w=800&auto=format&fit=crop',
+			),
+			'dimensions' => array('Bag: 30cm × 40cm × 12cm', 'Mat: 65cm × 185cm'),
+			'price' => 'Available upon request.',
+		),
+	);
+}
+
+function klaten_register_album_rewrite_rule() {
+	add_rewrite_rule('^album/([^/]+)/([^/]+)/?$', 'index.php?pagename=gallery&klaten_album=$matches[1]&klaten_photo=$matches[2]', 'top');
+	add_rewrite_rule('^album/([^/]+)/?$', 'index.php?pagename=gallery&klaten_album=$matches[1]', 'top');
+	add_rewrite_rule('^shop/([^/]+)/?$', 'index.php?pagename=shop&klaten_product=$matches[1]', 'top');
+}
+add_action('init', 'klaten_register_album_rewrite_rule');
+
+function klaten_maybe_flush_album_rewrite_rules() {
+	$rewrite_version = '1.0.3';
+	if (get_option('klaten_album_rewrite_rules_version') !== $rewrite_version) {
+		flush_rewrite_rules(false);
+		update_option('klaten_album_rewrite_rules_version', $rewrite_version);
+	}
+}
+add_action('init', 'klaten_maybe_flush_album_rewrite_rules', 99);
+
+function klaten_register_album_query_var($vars) {
+	$vars[] = 'klaten_album';
+	$vars[] = 'klaten_photo';
+	$vars[] = 'klaten_product';
+	return $vars;
+}
+add_filter('query_vars', 'klaten_register_album_query_var');
+
+function klaten_load_album_template($template) {
+	if (get_query_var('klaten_product')) {
+		return get_theme_file_path('/page-product-detail.php');
+	}
+
+	if (get_query_var('klaten_photo')) {
+		return get_theme_file_path('/page-gallery-detail.php');
+	}
+
+	if (get_query_var('klaten_album')) {
+		return get_theme_file_path('/page-album.php');
+	}
+
+	return $template;
+}
+add_filter('template_include', 'klaten_load_album_template');
+
+function klaten_disable_album_canonical_redirect($redirect_url) {
+	return (get_query_var('klaten_album') || get_query_var('klaten_photo') || get_query_var('klaten_product')) ? false : $redirect_url;
+}
+add_filter('redirect_canonical', 'klaten_disable_album_canonical_redirect');
+
+function klaten_route_gallery_menu_item($items) {
+	$gallery_page = get_page_by_path('gallery');
+	$gallery_url = $gallery_page ? get_permalink($gallery_page) : home_url('/gallery/');
+
+	foreach ($items as $item) {
+		if (strcasecmp(trim(wp_strip_all_tags($item->title)), 'gallery') === 0) {
+			$item->url = $gallery_url;
+		}
+	}
+
+	return $items;
+}
+add_filter('wp_nav_menu_objects', 'klaten_route_gallery_menu_item');
+
 function trim_excerpt($text) {
 return rtrim($text,'[...]');
 }
